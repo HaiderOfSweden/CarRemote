@@ -31,3 +31,7 @@ Do not interpret this as evidence that the APK or vehicle integration has been p
 - Verify app category admission
 - Verify lock-screen/background restrictions
 - Verify both vehicle buttons
+
+## Implementation status
+
+The v0.1 implementation is complete on this branch. GitHub Actions is the source of truth for compile, test and lint results.
