@@ -10,7 +10,7 @@ The following checks are configured:
 
 ## Build status
 
-GitHub Actions run [50338918322](https://github.com/HaiderOfSweden/CarRemote/actions/runs/50338918322) completed successfully. It provisioned JDK 17 and Android SDK 35, ran unit tests, ran Android lint and assembled the debug APK.
+GitHub Actions run [50412160247](https://github.com/HaiderOfSweden/CarRemote/actions/runs/50412160247) completed successfully after the Android Auto testing metadata update. It provisioned JDK 17 and Android SDK 35, ran unit tests, ran Android lint and assembled the debug APK.
 
 The artifact `CarRemote-v0.1.0-debug` contains `CarRemote-v0.1.0-debug.apk` and is approximately 6.2 MB. It is retained for seven days.
 
