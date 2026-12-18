@@ -10,9 +10,11 @@ The following checks are configured:
 
 ## Build status
 
-The implementation is ready for GitHub-hosted validation. This environment could initialize the Gradle Wrapper, but local Android SDK/Google Maven resolution was unavailable. The GitHub Actions workflow provisions JDK 17 and Android SDK 35, then runs tests, lint and APK assembly.
+GitHub Actions run [50338918322](https://github.com/HaiderOfSweden/CarRemote/actions/runs/50338918322) completed successfully. It provisioned JDK 17 and Android SDK 35, ran unit tests, ran Android lint and assembled the debug APK.
 
-Do not interpret this as evidence that the APK or vehicle integration has been physically tested.
+The artifact `CarRemote-v0.1.0-debug` contains `CarRemote-v0.1.0-debug.apk` and is approximately 6.2 MB. It is retained for seven days.
+
+Do not interpret automated build success as evidence that the APK or vehicle integration has been physically tested.
 
 ## Smartphone testing pending
 
