@@ -28,6 +28,7 @@ Do not interpret automated build success as evidence that the APK or vehicle int
 ## Android Auto testing pending
 
 - Enable Android Auto developer mode
+- Enable **Unknown sources** and check whether the test-category app appears in the launcher
 - Test in Desktop Head Unit
 - Test in a Volvo EX40 or another supported vehicle
 - Verify app category admission

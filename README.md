@@ -44,7 +44,7 @@ CarRemote uses the public Android package launcher for `com.openai.chatgpt`. The
 
 ## Android Auto compatibility investigation
 
-Android Auto does not permit arbitrary activity launching or background task control through an unofficial intent. The implementation uses the official Android for Cars App Library template API and is marked as a template-based app in `AndroidManifest.xml`.
+Android Auto does not permit arbitrary activity launching or background task control through an unofficial intent. The implementation uses the official Android for Cars App Library template API and is marked as a template-based app in `AndroidManifest.xml`. Its manifest now declares the required minimum Car API level and the official `TESTING` category. This category is only for local development/testing; it does not qualify CarRemote for production distribution or Play Store approval.
 
 The experimental vehicle screen contains:
 
@@ -55,17 +55,19 @@ Compatibility is not yet confirmed and the app must be admitted by Android Auto'
 
 ### Developer mode
 
-1. Open Android Auto phone settings.
-2. Open **Version and permission info**.
-3. Tap **Version** repeatedly until developer mode is enabled.
-4. Open developer settings.
-5. Enable unknown sources and developer mode if offered on the installed Android Auto version.
+1. Install the latest debug APK on the phone and connect Android Auto to the car or a Desktop Head Unit.
+2. Open Android Auto phone settings.
+3. Open **Version and permission info**.
+4. Tap **Version** repeatedly until developer mode is enabled; confirm the prompt.
+5. Open the Android Auto overflow menu → **Developer settings**.
+6. Enable **Unknown sources**. The setting names/availability can vary by Android Auto release.
+7. Disconnect and reconnect Android Auto, then look for CarRemote in the launcher or test it with DHU.
 
-The available options vary by Android Auto release and vehicle. Only use development options intended for testing.
+If CarRemote still does not appear, verify that the newly built APK is installed, Android Auto has been restarted, and the host supports the Android for Cars template API. Developer mode does not override Android Auto's category, quality, parked/driving or distribution policies. Never use the phone UI or DHU while driving.
 
 ### Desktop Head Unit
 
-Android Studio's Desktop Head Unit (DHU) is also available from Google with Android Studio/SDK tooling. This project is command-line buildable, but DHU testing may require Android Studio components. If DHU is not available, use a supported Android emulator or a physical Android Auto connection.
+Android Studio's Desktop Head Unit (DHU) is also available from Google with Android Studio/SDK tooling. This project is command-line buildable, but DHU testing may require Android Studio components. Install the debug APK on the connected phone, enable Android Auto developer mode and unknown sources, connect the phone to DHU over USB, and launch the DHU using the Android SDK's `desktop-head-unit` tool. If DHU is not available, use a supported Android emulator or a physical Android Auto connection while parked.
 
 ### Private distribution and sideloading
 
@@ -78,7 +80,8 @@ Debug APKs may be incompatible with Play Store/Android Auto approval. Private di
 - ChatGPT direct voice activation is not currently available through a documented official intent.
 - Android locks, background launch limits and chat app behavior may block or delay app launches.
 - There is no arbitrary package launcher UI in v0.1.
-- The default host validator is intentionally not a security substitute: Play Store distribution and host validation must be completed before release.
+- The service currently uses `HostValidator.ALLOW_ALL_HOSTS_VALIDATOR` for development only. Replace it with trusted host certificate validation before any production distribution.
+- The `TESTING` app category is not suitable for public release; a production use case must fit a legitimate Android Auto category and pass the associated review.
 
 ## Automated build
 
