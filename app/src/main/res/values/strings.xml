@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CarRemote</string>
+    <string name="event_log">Event log</string>
+    <string name="copy_log">Copy diagnostic information</string>
+    <string name="clear_log">Clear event log</string>
+</resources>
