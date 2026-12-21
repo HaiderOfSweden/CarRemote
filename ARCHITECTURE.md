@@ -30,4 +30,6 @@ Future buttons can be configured by adding a command ID and a new executor imple
 
 The app includes the official `androidx.car.app` library and a `CarAppService`. It exposes a `ListTemplate` with two rows. Android Auto host approval, app category eligibility and distribution requirements remain external.
 
+The manifest declares `androidx.car.app.category.TESTING` so the app is clearly marked as a test-only app and can be investigated with Android Auto developer mode/DHU where supported. This is not a production category and must not be used to misrepresent the remote-control use case. A future release needs a legitimate supported category and review. The declared minimum Car API level is 1.
+
 The app does not use screen mirroring and does not bypass Android or vehicle driving restrictions.

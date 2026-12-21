@@ -42,7 +42,7 @@ class MainActivity : AppCompatActivity() {
             if (command.id == commandEngine.launchChatGpt.id) {
                 "Success: ChatGPT launched. Activate voice mode manually."
             } else {
-                "Success: connection test completed"
+                "Command engine test passed. Android Auto connection was not checked."
             }
         } else {
             "Error: ${result.errorMessage ?: "Unknown error"}"
