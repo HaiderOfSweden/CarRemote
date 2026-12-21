@@ -16,24 +16,23 @@ The artifact `CarRemote-v0.1.0-debug` contains `CarRemote-v0.1.0-debug.apk` and 
 
 Do not interpret automated build success as evidence that the APK or vehicle integration has been physically tested.
 
-## Smartphone testing pending
+## Smartphone testing completed by user (2026-12-21)
 
-- Install on a Pixel 9 Pro XL
-- Verify light and dark themes
-- Verify Test Connection status and log entries
-- Verify ChatGPT installation detection
-- Verify successful ChatGPT launch
-- Verify voice mode manual activation limitation
+- `Test Connection` completed, and the corresponding command execution events were recorded.
+- `Launch ChatGPT` completed successfully.
+- Logs confirm that voice mode still needs to be activated manually.
+- Theme behavior, exact handset model and missing-app error behavior were not reported as tested.
 
 ## Android Auto testing pending
 
-- Enable Android Auto developer mode
-- Enable **Unknown sources** and check whether the test-category app appears in the launcher
+- The user reports that CarRemote does not appear in the vehicle's Android Auto app list.
+- This build declares the `TESTING` category, intended for DHU development, not regular vehicle launcher distribution.
 - Test in Desktop Head Unit
 - Test in a Volvo EX40 or another supported vehicle
-- Verify app category admission
 - Verify lock-screen/background restrictions
 - Verify both vehicle buttons
+
+The phone's successful `Test Connection` command does not indicate an Android Auto connection; it only verifies that the local command engine executed.
 
 ## Implementation status
 

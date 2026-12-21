@@ -34,7 +34,7 @@ GitHub Actions artifacts are retained for seven days.
 
 ## Smartphone testing
 
-- Tap **Test Connection**. The status should become successful and an event should appear in the log.
+- Tap **Test Connection**. This only tests local command execution; it does not test whether Android Auto is connected. The status and event log explain this distinction.
 - Tap **Launch ChatGPT**. The app launches when ChatGPT is installed. If it is absent, an informative error is displayed.
 - Open **Event log** to inspect and copy diagnostics.
 
@@ -45,6 +45,8 @@ CarRemote uses the public Android package launcher for `com.openai.chatgpt`. The
 ## Android Auto compatibility investigation
 
 Android Auto does not permit arbitrary activity launching or background task control through an unofficial intent. The implementation uses the official Android for Cars App Library template API and is marked as a template-based app in `AndroidManifest.xml`. Its manifest now declares the required minimum Car API level and the official `TESTING` category. This category is only for local development/testing; it does not qualify CarRemote for production distribution or Play Store approval.
+
+The `TESTING` category is intended for Desktop Head Unit development and does not make the app eligible for the regular Android Auto launcher in a car. Thus, not seeing this build in the vehicle's app list is expected and cannot be fixed by reinstalling or toggling **Unknown sources**. The project currently has no legitimate production Android Auto category: a general-purpose phone remote that launches another app does not fit the supported driving app categories. Do not relabel it as navigation, media, messaging or another category to get it listed.
 
 The experimental vehicle screen contains:
 
@@ -61,9 +63,9 @@ Compatibility is not yet confirmed and the app must be admitted by Android Auto'
 4. Tap **Version** repeatedly until developer mode is enabled; confirm the prompt.
 5. Open the Android Auto overflow menu → **Developer settings**.
 6. Enable **Unknown sources**. The setting names/availability can vary by Android Auto release.
-7. Disconnect and reconnect Android Auto, then look for CarRemote in the launcher or test it with DHU.
+7. Test the `TESTING` app in DHU. Do not expect it in the regular car launcher.
 
-If CarRemote still does not appear, verify that the newly built APK is installed, Android Auto has been restarted, and the host supports the Android for Cars template API. Developer mode does not override Android Auto's category, quality, parked/driving or distribution policies. Never use the phone UI or DHU while driving.
+Developer mode and **Unknown sources** do not override app-category eligibility or distribution policies. Never use the phone UI or DHU while driving.
 
 ### Desktop Head Unit
 
@@ -75,8 +77,9 @@ Debug APKs may be incompatible with Play Store/Android Auto approval. Private di
 
 ## Known limitations
 
-- Smartphone launch behavior is implemented; actual Pixel 9 Pro XL testing remains manual.
-- Android Auto DHU/vehicle testing remains manual.
+- Smartphone button and ChatGPT launch were manually tested successfully; see `TEST_REPORT.md`.
+- The app did not appear in the tested vehicle's Android Auto app list. This is expected for the `TESTING` category; DHU testing remains pending.
+- A production Android Auto category appropriate for this remote-control use case has not been identified.
 - ChatGPT direct voice activation is not currently available through a documented official intent.
 - Android locks, background launch limits and chat app behavior may block or delay app launches.
 - There is no arbitrary package launcher UI in v0.1.

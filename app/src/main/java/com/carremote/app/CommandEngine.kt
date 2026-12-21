@@ -13,7 +13,7 @@ class CommandEngine(
 
         val result = when (command.id) {
             testConnection.id -> {
-                eventLogger.log("CONNECTION_TEST success=true")
+                eventLogger.log("LOCAL_COMMAND_TEST success=true scope=command_engine")
                 Result.success(Unit)
             }
             launchChatGpt.id -> appLauncher.launchChatGpt()
@@ -24,7 +24,7 @@ class CommandEngine(
             val successMessage = if (command.id == launchChatGpt.id) {
                 "ChatGPT launched. Activate voice mode manually; no public voice-mode launch intent is currently available."
             } else {
-                "Connection test completed successfully"
+                "Command engine test passed. Android Auto connection was not checked."
             }
             eventLogger.log("EXECUTION_SUCCESS command=${command.id}")
             CommandResult(command, CommandStatus.SUCCESS, errorMessage = null).also {
